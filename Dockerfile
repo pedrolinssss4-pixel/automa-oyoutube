@@ -1,12 +1,15 @@
-# Base image
+# Usa a imagem base do n8n (Debian)
 FROM n8nio/n8n:latest
 
-# Switch to root to install packages
+# Muda para root para instalar as ferramentas
 USER root
 
-# Install Python, pip, ffmpeg and yt-dlp
-RUN apk --no-cache add python3 py3-pip ffmpeg && \
-    pip3 install yt-dlp --break-system-packages
+# Atualiza e instala Python, pip, ffmpeg e yt-dlp usando comandos Debian (apt)
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    ffmpeg && \
+    pip3 install yt-dlp --break-system-packages --root-user-action=ignore
 
-# Switch back to default user
+# Volta para o usuário padrão do n8n
 USER node
